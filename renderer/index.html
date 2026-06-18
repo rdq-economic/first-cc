@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:;" />
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Session Label -->
+    <div class="session-label" id="session-label">Focus Time</div>
+
+    <!-- Timer Display -->
+    <div class="timer-display" id="timer-display">25:00</div>
+
+    <!-- Progress Ring -->
+    <svg class="progress-ring" width="200" height="200" viewBox="0 0 200 200">
+      <circle
+        id="progress-ring-track"
+        class="progress-ring-track"
+        cx="100" cy="100" r="88"
+        fill="none"
+        stroke-width="6"
+      />
+      <circle
+        class="progress-ring-fill"
+        id="progress-ring"
+        cx="100" cy="100" r="88"
+        fill="none"
+        stroke-width="6"
+        stroke-linecap="round"
+        stroke-dasharray="553"
+        stroke-dashoffset="0"
+        transform="rotate(-90 100 100)"
+      />
+    </svg>
+
+    <!-- Sessions Completed -->
+    <div class="session-counter" id="session-counter">Sessions: 0</div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn-primary" id="btn-start">Start</button>
+      <button class="btn btn-secondary" id="btn-pause" disabled>Pause</button>
+      <button class="btn btn-outline" id="btn-reset" disabled>Reset</button>
+    </div>
+
+    <!-- Toggle Row -->
+    <div class="toggle-row">
+      <label class="toggle" for="always-on-top">
+        <input type="checkbox" id="always-on-top" />
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+        <span class="toggle-label">Always on Top</span>
+      </label>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

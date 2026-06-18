@@ -1,0 +1,227 @@
+/* ── Design System Tokens ──────────────────────────────────────────────────── */
+:root {
+  --tomato:        #e74c3c;
+  --tomato-light:  #fde8e5;
+  --tomato-dark:   #c0392b;
+  --amber:         #f39c12;
+  --amber-light:   #fef3e2;
+  --green:         #27ae60;
+  --green-light:   #e8f8f0;
+  --bg:            #fef9f4;
+  --surface:       #ffffff;
+  --text:          #2c3e50;
+  --text-muted:    #95a5a6;
+  --text-dim:      #bdc3c7;
+  --radius-lg:     24px;
+  --radius-md:     16px;
+  --radius-sm:     12px;
+  --radius-pill:   50px;
+  --shadow-card:   0 8px 32px rgba(231, 76, 60, 0.10);
+  --shadow-hover:  0 12px 40px rgba(231, 76, 60, 0.18);
+  --transition:    0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --font:          'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Body ──────────────────────────────────────────────────────────────────── */
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  -webkit-app-region: drag;            /* allow dragging the window */
+}
+
+/* ── Container ─────────────────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 340px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  -webkit-app-region: no-drag;         /* inner elements are not draggable */
+}
+
+/* ── Session Label ─────────────────────────────────────────────────────────── */
+.session-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--text-muted);
+  transition: opacity var(--transition);
+}
+.session-label.break {
+  color: var(--green);
+}
+
+/* ── Timer Display ─────────────────────────────────────────────────────────── */
+.timer-display {
+  font-size: 5.5rem;
+  font-weight: 700;
+  letter-spacing: -2px;
+  color: var(--tomato);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition: color var(--transition);
+}
+.timer-display.break {
+  color: var(--green);
+}
+
+/* ── Progress Ring ─────────────────────────────────────────────────────────── */
+.progress-ring {
+  margin: 8px 0;
+}
+.progress-ring-track {
+  stroke: var(--tomato-light);
+  transition: stroke var(--transition);
+}
+.progress-ring-track.break {
+  stroke: var(--green-light);
+}
+.progress-ring-fill {
+  stroke: var(--tomato);
+  transition: stroke-dashoffset 0.5s linear, stroke var(--transition);
+}
+.progress-ring-fill.break {
+  stroke: var(--green);
+}
+
+/* ── Session Counter ───────────────────────────────────────────────────────── */
+.session-counter {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ── Controls ──────────────────────────────────────────────────────────────── */
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  -webkit-app-region: no-drag;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: var(--tomato);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(231, 76, 60, 0.30);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(231, 76, 60, 0.40);
+}
+.btn-primary.break {
+  background: var(--green);
+  box-shadow: 0 4px 16px rgba(39, 174, 96, 0.30);
+}
+.btn-primary.break:hover:not(:disabled) {
+  box-shadow: 0 8px 24px rgba(39, 174, 96, 0.40);
+}
+
+.btn-secondary {
+  background: var(--amber-light);
+  color: var(--amber);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: #fde8c4;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-muted);
+  border: 2px solid var(--text-dim);
+}
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--text-muted);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+/* ── Toggle Switch ─────────────────────────────────────────────────────────── */
+.toggle-row {
+  margin-top: 12px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: #ddd;
+  border-radius: 12px;
+  transition: background var(--transition);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform var(--transition);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.toggle input:checked + .toggle-track {
+  background: var(--tomato);
+}
+.toggle input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(20px);
+}
+
+.toggle-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
